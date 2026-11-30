@@ -232,7 +232,7 @@ function pedBus(){
  if(!window.pbq)return"";
  if(!P)return"<p class=hint>Cargando precios...</p>";
  var toks=norm(window.pbq).trim().split(/\s+/),map={},ord=[];
- P.productos.forEach(function(p){for(var i=0;i<toks.length;i++)if(p[4].indexOf(toks[i])<0)return;var k=p[0]+"|"+p[1].toLowerCase();if(!map[k]){map[k]={cod:p[0],nom:p[1],pr:[]};ord.push(map[k])}map[k].pr.push([p[3],p[2]])});
+ P.productos.forEach(function(p){if(S.listaSel!=null&&p[3]!==S.listaSel)return;for(var i=0;i<toks.length;i++)if(p[4].indexOf(toks[i])<0)return;var k=p[0]+"|"+p[1].toLowerCase();if(!map[k]){map[k]={cod:p[0],nom:p[1],pr:[]};ord.push(map[k])}map[k].pr.push([p[3],p[2]])});
  if(!ord.length)return"<p class=hint>No se encontraron productos.</p>";
  if(toks.length===1&&/^\d+$/.test(toks[0]))ord.sort(function(a,b){return(b.cod===toks[0])-(a.cod===toks[0])});
  return ord.slice(0,8).map(function(x){return"<div class=card><b>"+esc(x.nom)+"</b><span class=hint style='display:block'>Código "+esc(x.cod)+"</span><div class=row>"+x.pr.map(function(r){return"<button data-a=addp data-cod='"+esc(x.cod)+"' data-li="+r[0]+">"+esc(P.listas[r[0]].nombre+" ("+P.listas[r[0]].iva+") "+fm(r[1]))+"</button>"}).join("")+"</div></div>"}).join("")}
@@ -248,7 +248,7 @@ function jprev(){var n=telNorm(S.jefaTel);return n?"Se envía a +"+n+". Si no es
 function jefaCard(){return"<label for=jtel>WhatsApp de tu jefa</label><input id=jtel inputmode=tel placeholder='Ej: 3487123456' value='"+esc(S.jefaTel||"")+"'><p class=hint id=jprev>"+jprev()+"</p><p class=hint>Escribilo con el código de área, sin 0 y sin 15.</p>"}
 function vPed(){
  if(S.ultimo)return"<h1>Pedido</h1><div class=card><b>Venta guardada</b><p class=hint>Mensaje para tu jefa:</p><textarea id=msg rows=9 readonly>"+esc(S.ultimo)+"</textarea><a id=wabtn class='btn p' style='display:block;margin-top:10px' href='"+waUrl(S.ultimo)+"' target=_blank rel=noopener>Enviar pedido por WhatsApp</a><div class=row><button data-a=copmsg>Copiar mensaje</button></div>"+(telNorm(S.jefaTel)?"":jefaCard())+"</div><button class=w data-a=nuevo_ped>Nuevo pedido</button>";
- var d=D(),o="<h1>Pedido</h1><label for=pbq>Agregar producto (código o nombre)</label><input id=pbq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip' value='"+esc(window.pbq||"")+"'><div id=pbus>"+pedBus()+"</div>";
+ var d=D(),o="<h1>Pedido</h1>"+listaChips()+"<label for=pbq>Agregar producto (código o nombre)</label><input id=pbq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip' value='"+esc(window.pbq||"")+"'><div id=pbus>"+pedBus()+"</div>";
  o+=d.items.length?d.items.map(function(l,i){return"<div class=card>"+(l.cod?"<b>"+esc(l.nom)+"</b><span class=hint style='display:block'>Código "+esc(l.cod)+" · "+esc(l.lista)+"</span>":"<label>Nombre del producto</label><input data-f=nom data-i="+i+" value='"+esc(l.nom)+"'>")+"<div class=two><div><label>Cantidad</label><input inputmode=decimal data-f=cant data-i="+i+" value='"+esc(l.cant)+"'></div><div><label>Precio $</label><input inputmode=decimal data-f=precio data-i="+i+" value='"+esc(l.precio)+"'></div></div><div class=row><button class=dg data-a=delp data-i="+i+">Quitar</button></div></div>"}).join(""):"<p class=empty>Todavía no agregaste productos.</p>";
  o+="<div class=row><button data-a=manual>Agregar producto manual</button></div>";
  o+="<div class=card><div class=two><div><label>Descuento %</label><input inputmode=decimal data-f=d value='"+esc(d.d)+"'></div><div><label>Comisión %</label><input inputmode=decimal data-f=m value='"+esc(d.m)+"'></div></div><div id=pout></div></div>";
@@ -279,15 +279,17 @@ function loadPrecios(){
   try{localStorage.setItem("preventa_precios_v1",JSON.stringify(j))}catch(e){}
   P=prep(j);if(tab==="pre"&&!document.getElementById("pq").value)render();else if(tab==="pre")$("#pres").innerHTML=preRes()
  }).catch(function(){})}
+function listaChips(){if(!P)return"";var sel=S.listaSel==null?"all":String(S.listaSel);return"<div class=chips style='margin-bottom:8px'><button class='chip"+(sel==="all"?" on":"")+"' data-a=lista data-id=all>Todas</button>"+P.listas.map(function(l,i){return"<button class='chip"+(sel===String(i)?" on":"")+"' data-a=lista data-id="+i+">"+esc(l.nombre)+"</button>"}).join("")+"</div>"}
 function etq(i){var l=P.listas[i];return l.nombre+" · "+[l.lista,l.iva].filter(Boolean).join(", ")}
 function vPre(){
- return"<h1>Precios</h1><label for=pq>Código o nombre del producto</label><input id=pq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip 15x20' value='"+esc(window.pq||"")+"'><div id=pres>"+preRes()+"</div>"}
+ return"<h1>Precios</h1>"+listaChips()+"<label for=pq>Código o nombre del producto</label><input id=pq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip 15x20' value='"+esc(window.pq||"")+"'><div id=pres>"+preRes()+"</div>"}
 function preRes(){
  if(!P)return"<p class=empty>Cargando precios... Si no aparecen, revisá que el archivo precios.json esté subido a GitHub.</p>";
  var t=norm(window.pq||"").trim();
  if(!t)return"<p class=hint>Listas cargadas:</p>"+P.listas.map(function(l,i){var n=P.productos.filter(function(p){return p[3]===i}).length;return"<div class=card><b>"+esc(l.nombre)+"</b><span style='display:block;color:var(--mut);font-size:14px'>"+esc([l.lista,l.iva,l.fecha].filter(Boolean).join(" · "))+" · "+n+" productos</span></div>"}).join("");
  var toks=t.split(/\s+/),map={},ord=[];
  P.productos.forEach(function(p){
+  if(S.listaSel!=null&&p[3]!==S.listaSel)return;
   for(var i=0;i<toks.length;i++)if(p[4].indexOf(toks[i])<0)return;
   var k=p[0]+"|"+p[1].toLowerCase();
   if(!map[k]){map[k]={cod:p[0],nom:p[1],pr:[]};ord.push(map[k])}
@@ -313,6 +315,7 @@ document.addEventListener("click",function(e){
  if(a==="dia"){dia=id;MST=null;render()}
  else if(a==="vista"){hoyVista=id;MST=null;render()}
  else if(a==="modo"){S.modo=id;save();render()}
+ else if(a==="lista"){S.listaSel=id==="all"?null:+id;save();render()}
  else if(a==="ubic")gps(function(p){S.pos=p;MST=null;save();render();toast("Ruta recalculada desde tu ubicación.")})
  else if(a==="ok")mark(id,"v")
  else if(a==="skip")mark(id,"s")
