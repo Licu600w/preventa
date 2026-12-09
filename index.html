@@ -5,82 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preventa Zárate</title>
 <style>
-:root{--bg:#eceff1;--card:#fff;--ink:#101820;--mut:#5b6872;--line:#d3dae0;--acc:#0a5c7a;--accT:#fff;--ok:#2e7d4f;--skip:#a8620a;--bad:#b3261e;color-scheme:light;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1419;--card:#18212a;--ink:#e8eef2;--mut:#94a3ad;--line:#2b3742;--acc:#4cb8dc;--accT:#06222d;--ok:#5cc386;--skip:#e0a04a;--bad:#f2837c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1419;--card:#18212a;--ink:#e8eef2;--mut:#94a3ad;--line:#2b3742;--acc:#4cb8dc;--accT:#06222d;--ok:#5cc386;--skip:#e0a04a;--bad:#f2837c;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+:root{--bg:#eceff1;--card:#fff;--ink:#101820;--mut:#5b6872;--line:#d3dae0;--acc:#0a5c7a;--accT:#fff;--ok:#2e7d4f;--skip:#a8620a;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0e1419;--card:#18212a;--ink:#e8eef2;--mut:#94a3ad;--line:#2b3742;--ok:#5cc386;--skip:#e0a04a;--bad:#f2837c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1419;--card:#18212a;--ink:#e8eef2;--mut:#94a3ad;--line:#2b3742;--ok:#5cc386;--skip:#e0a04a;--bad:#f2837c;color-scheme:dark}
+:root[data-theme="sol"]{--bg:#fff;--card:#fff;--ink:#000;--mut:#222;--line:#555;--ok:#14663a;--skip:#8a4a00;--bad:#a00000;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:16px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:130px}
 main{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 12px;letter-spacing:-.01em}
-h2{font-size:17px;margin:20px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 12px}
+h1{font-size:1.45rem;margin:0;letter-spacing:-.01em}
+h2{font-size:1.1rem;margin:22px 0 8px}
+.gear{width:48px;height:48px;padding:0;font-size:1.4rem}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.chip{flex:1;min-width:0;padding:9px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
-.chip.on{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:600}
-.sum{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:var(--mut);font-size:14px;gap:8px}
-button,.btn{font:inherit;font-size:15px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-block;text-align:center}
-button.p{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:600}
-button.ok{color:var(--ok);border-color:var(--ok)}
-button.sk{color:var(--skip);border-color:var(--skip)}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:1;min-width:0;min-height:46px;padding:8px 6px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:.95rem}
+.chip.on{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:var(--mut);gap:8px}
+button,.btn{font:inherit;font-size:1rem;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
+button.p,.btn.p{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:700}
+button.ok{color:var(--ok);border-color:var(--ok);font-weight:700}
+button.sk{color:var(--skip);border-color:var(--skip);font-weight:700}
 button.dg{color:var(--bad);border-color:var(--bad)}
 button.w{width:100%}
+button:active,.btn:active{transform:scale(.97)}
 ol{list-style:none;margin:0;padding:0}
-.stop{display:flex;gap:12px;position:relative;padding-bottom:12px}
-.stop:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:0;width:2px;background:var(--line)}
-.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accT);font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.stop{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.stop:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:3px;background:var(--line)}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--accT);font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .stop.d .n{background:var(--ok)}.stop.s .n{background:var(--skip)}
-.b{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.b{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.b::after{content:attr(data-g);position:absolute;right:12px;top:8px;font-size:.85rem;font-weight:700;color:var(--acc)}
 .stop.d .b,.stop.s .b{opacity:.65}
-.b b{display:block;font-size:17px}
-.b .t{display:block;color:var(--mut);font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row>*{flex:1 1 auto;padding:8px 10px;font-size:14px}
-label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.b b{display:block;font-size:1.2rem}
+.b .t{display:block;color:var(--mut);font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row>*{flex:1 1 auto}
+label{display:block;font-size:.95rem;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.cn{display:block;font-size:1.2rem}
+.ca{display:block;color:var(--mut);margin-top:2px}
+.tag{display:inline-block;font-size:.85rem;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin:6px 6px 0 0}
+.tag.warn{color:var(--skip);border-color:var(--skip)}
 .res{display:flex;justify-content:space-between;padding:6px 0;font-variant-numeric:tabular-nums}
-.res.big{font-size:20px;font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.res.big{font-size:1.3rem;font-weight:700;border-top:2px solid var(--line);margin-top:6px;padding-top:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .empty{color:var(--mut);text-align:center;padding:28px 8px}
-nav{z-index:20;position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;border:0;border-radius:0;background:none;padding:14px 0;font-size:12px;color:var(--mut)}
-nav button.on{color:var(--acc);font-weight:700}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-size:14px;display:none;z-index:30}
-details{margin-top:18px}summary{padding:8px 0;color:var(--acc)}
-.btn.p{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:600}
-#mapa{position:relative;z-index:0;isolation:isolate;height:62vh;min-height:320px;border-radius:12px;border:1px solid var(--line);overflow:hidden;margin-top:10px}
-.mk{width:30px;height:30px;border-radius:50%;background:#0a5c7a;color:#fff;font:700 13px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+nav{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+nav button{flex:1;min-height:58px;border:0;border-radius:14px;background:none;padding:6px 0;font-size:.75rem;color:var(--mut);flex-direction:column;gap:2px}
+nav button i{font-style:normal;font-size:1.45rem;line-height:1}
+nav button.on{background:var(--acc);color:var(--accT);font-weight:700}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:14px;border-radius:12px;display:none;z-index:30}
+details{margin-top:18px}summary{padding:10px 0;color:var(--acc);font-weight:600}
+#mapa{position:relative;z-index:0;isolation:isolate;height:56vh;min-height:300px;border-radius:14px;border:2px solid var(--line);overflow:hidden;margin-top:10px}
+.mk{width:32px;height:32px;border-radius:50%;background:#0a5c7a;color:#fff;font:700 14px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .mk.d{background:#2e7d4f}.mk.s{background:#a8620a}
-.leaflet-popup-content{color:#14202b;font-size:14px}
-.est{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-top:6px;border:1px solid}
-.e-ok{color:var(--ok);border-color:var(--ok)}
-.e-soon{color:var(--skip);border-color:var(--skip)}
-.e-closed{color:var(--bad);border-color:var(--bad)}
-.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
-.pr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.pr span:first-child{color:var(--mut);font-size:13px}
-.pr b{font-size:18px;white-space:nowrap}
+.leaflet-popup-content{color:#14202b;font-size:15px}
+.leaflet-popup-content button,.leaflet-popup-content .btn{color:#14202b;background:#fff;border:2px solid #9aa7b0}
+.est{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-top:6px;border:1px solid}
+.e-ok{color:var(--ok);border-color:var(--ok)}.e-soon{color:var(--skip);border-color:var(--skip)}.e-closed{color:var(--bad);border-color:var(--bad)}
+.hint{font-size:.88rem;color:var(--mut);margin:6px 0 0}
+.tip{border-color:var(--acc);background:var(--card)}
+.pr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pr span:first-child{color:var(--mut);font-size:.88rem}
+.pr b{font-size:1.15rem;white-space:nowrap}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
 </style>
 </head>
 <body>
 <main id="view"></main>
 <div id="toast"></div>
 <nav>
-<button data-tab="hoy">Ruta</button>
-<button data-tab="cli">Clientes</button>
-<button data-tab="pre">Precios</button>
-<button data-tab="ped">Pedido</button>
-<button data-tab="ven">Ventas</button>
-<button data-tab="pap">Papelera</button>
+<button data-tab="hoy"><i>🗺️</i>Ruta</button>
+<button data-tab="cli"><i>👥</i>Clientes</button>
+<button data-tab="pre"><i>🏷️</i>Precios</button>
+<button data-tab="ped"><i>🧾</i>Pedido</button>
+<button data-tab="ven"><i>💰</i>Ventas</button>
 </nav>
 <script>
 var K="preventa_zarate_v1",BASE=[-34.0971,-59.0282];
 var DIAS=["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
-var S=load(),tab="hoy",editId=null,showForm=false,q="";
+var S=load(),tab="hoy",editId=null,showForm=false,q="",cdia="todos",guardando=false;
 var dia=(function(){var d=DIAS[new Date().getDay()];return DIAS.indexOf(d)%6===0?"lunes":d})();
-S.ventas=S.ventas||[];var VM=(function(){var d=new Date();return d.getFullYear()*12+d.getMonth()})(),vsel=null;
-function load(){try{var r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){}return{clientes:[],papelera:[],hoy:{f:"",v:[],s:[]},pos:null}}
+var VM=(function(){var d=new Date();return d.getFullYear()*12+d.getMonth()})(),vsel=null;
+function load(){try{var r=localStorage.getItem(K);if(r){var o=JSON.parse(r);if(o&&typeof o==="object")return o}}catch(e){}return{}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -89,42 +98,75 @@ function num(t){t=String(t).replace(/[$\s]/g,"");if(t.indexOf(",")>-1)t=t.replac
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},3500)}
 function normDia(d){d=String(d||"").trim().toLowerCase();return d==="miércoles"?"miercoles":d}
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-function hasC(c){return typeof c.lat==="number"&&typeof c.lon==="number"}
-function hav(a,b){var R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;var x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}
+function cap(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
+function hasC(c){return !!c&&typeof c.lat==="number"&&typeof c.lon==="number"&&isFinite(c.lat)&&isFinite(c.lon)}
+function isObj(x){return x&&typeof x==="object"&&!Array.isArray(x)}
+/* Limpia datos viejos o rotos para que ninguna pantalla se trabe */
+function limpiar(){
+ if(!isObj(S))S={};
+ ["clientes","papelera","ventas"].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[]});
+ S.clientes=S.clientes.filter(isObj);S.papelera=S.papelera.filter(isObj);S.ventas=S.ventas.filter(isObj);
+ S.clientes.concat(S.papelera).forEach(function(c){
+  c.id=c.id||uid();c.nombre=String(c.nombre||"Sin nombre");c.direccion=String(c.direccion||"");
+  c.dia=normDia(c.dia);if(DIAS.slice(1,6).indexOf(c.dia)<0)c.dia="lunes";
+  c.horario=String(c.horario||"");c.telefono=String(c.telefono||"");
+  if(!hasC(c)){delete c.lat;delete c.lon}});
+ S.ventas=S.ventas.filter(function(v){return v.fecha&&!isNaN(new Date(v.fecha))});
+ S.ventas.forEach(function(v){v.total=+v.total||0;v.comision=+v.comision||0;v.cliente=String(v.cliente||"");v.texto=String(v.texto||"")});
+ if(!isObj(S.hoy)||!Array.isArray(S.hoy.v)||!Array.isArray(S.hoy.s))S.hoy={f:"",v:[],s:[]};
+ if(S.draft&&(!isObj(S.draft)||!Array.isArray(S.draft.items)))S.draft=null;
+ if(S.pos&&!(Array.isArray(S.pos)&&isFinite(S.pos[0])&&isFinite(S.pos[1])))S.pos=null}
+limpiar();
+/* Colores y tamaño de letra */
+var ACC={azul:["#0a5c7a","#4cb8dc"],verde:["#1b7a43","#5cc386"],naranja:["#b45309","#f0a04a"],violeta:["#6a3fb5","#b79cf0"]};
+function aplicar(){
+ var r=document.documentElement,t=S.tema||"auto";
+ if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t==="claro"?"light":t);
+ var dk=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),a=ACC[S.acento]||ACC.azul;
+ r.style.setProperty("--acc",dk?a[1]:a[0]);r.style.setProperty("--accT",dk?"#06222d":"#fff");
+ r.style.fontSize=({n:16,g:18,m:21}[S.tam]||16)+"px"}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",aplicar)}catch(e){}
+aplicar();
+function hd(t){return"<div class=top><h1>"+t+"</h1><button class=gear data-tab=aju aria-label='Ajustes'>⚙️</button></div>"}
 function dw(a,b){var k=111320,dy=Math.abs(b[0]-a[0])*k,dx=Math.abs(b[1]-a[1])*k*Math.cos(a[0]*Math.PI/180);return dx+dy}
 function fdist(m){return m>=1000?(m/1000).toFixed(1).replace(".",",")+" km":(Math.max(10,Math.round(m/10)*10))+" m"}
-function total(o,r){var t=0,p=o;r.forEach(function(c){var x=[c.lat,c.lon];t+=dw(p,x);p=x});return t}
+function pt(c){return[c.lat,c.lon]}
 function optim(items){
- var ci=items.filter(hasC),rest=items.filter(function(c){return!hasC(c)}),o=S.pos||BASE,r=[],p=o,pool=ci.slice();
- while(pool.length){var bi=0,bd=1e18;pool.forEach(function(c,i){var d=dw(p,[c.lat,c.lon]);if(d<bd){bd=d;bi=i}});var c=pool.splice(bi,1)[0];r.push(c);p=[c.lat,c.lon]}
- var imp=r.length>=3&&S.modo==="ruta",best=total(o,r);
- while(imp){imp=false;
-  for(var i=0;i<r.length-1&&!imp;i++)for(var j=i+1;j<r.length&&!imp;j++){
-   var n=r.slice();var seg=n.slice(i,j+1).reverse();Array.prototype.splice.apply(n,[i,j-i+1].concat(seg));
-   var d=total(o,n);if(d+.01<best){r=n;best=d;imp=true}}}
+ var ci=items.filter(hasC),rest=items.filter(function(c){return!hasC(c)}),o=S.pos||BASE,p=o,r=[],pool=ci.slice();
+ while(pool.length){var bi=0,bd=1e18;pool.forEach(function(c,i){var d=dw(p,pt(c));if(d<bd){bd=d;bi=i}});var c=pool.splice(bi,1)[0];r.push(c);p=pt(c)}
+ if(S.modo==="ruta"&&r.length>2&&r.length<=60){
+  var A=[{lat:o[0],lon:o[1]}].concat(r),n=r.length,pass=0,imp=true;
+  while(imp&&pass++<25){imp=false;
+   for(var i=1;i<=n;i++)for(var j=i+1;j<=n;j++){
+    var dl=dw(pt(A[i-1]),pt(A[j]))-dw(pt(A[i-1]),pt(A[i]))+(j<n?dw(pt(A[i]),pt(A[j+1]))-dw(pt(A[j]),pt(A[j+1])):0);
+    if(dl<-1){A=A.slice(0,i).concat(A.slice(i,j+1).reverse(),A.slice(j+1));imp=true}}}
+  r=A.slice(1)}
  return r.concat(rest)}
 function hoyState(){var f=new Date().toISOString().slice(0,10);if(!S.hoy||S.hoy.f!==f){S.hoy={f:f,v:[],s:[]};save()}return S.hoy}
 function mapUrl(c){return "https://www.google.com/maps/dir/?api=1&destination="+(hasC(c)?c.lat+","+c.lon:encodeURIComponent((c.direccion||"")+", Zárate, Buenos Aires"))}
 function gps(cb){if(!navigator.geolocation){toast("Este navegador no permite usar la ubicación.");return}
  navigator.geolocation.getCurrentPosition(function(p){cb([p.coords.latitude,p.coords.longitude])},function(){toast("No se pudo obtener la ubicación. Revisá el permiso de ubicación del navegador.")},{enableHighAccuracy:true,timeout:10000})}
 function parseLoc(t){t=String(t||"");var m=t.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(!m)return null;var a=parseFloat(m[1]),b=parseFloat(m[2]);return(Math.abs(a)<=90&&Math.abs(b)<=180)?[a,b]:null}
-
 async function geocode(addr){
  var u="https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&q="+encodeURIComponent(addr+", Zárate, Buenos Aires, Argentina");
- var r=await fetch(u,{headers:{"Accept-Language":"es"}});var j=await r.json();
- if(!j.length)return null;return[parseFloat(j[0].lat),parseFloat(j[0].lon),j[0].display_name]}
+ var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},12000);
+ try{var r=await fetch(u,{signal:ac.signal,headers:{"Accept-Language":"es"}});var j=await r.json();
+  if(!j.length)return null;return[parseFloat(j[0].lat),parseFloat(j[0].lon),j[0].display_name]}
+ finally{clearTimeout(tm)}}
 async function guardarCliente(){
+ if(guardando)return;
  var n=$("#f-n").value.trim(),d=$("#f-d").value.trim();if(!n||!d){toast("Completá el nombre y la dirección.");return}
  var lt=$("#f-l").value.trim(),p=parseLoc(lt);if(lt&&!p){toast("No entendí la ubicación. Usá el formato -34.0971, -59.0282 o dejalo vacío.");return}
- var msg="Cliente guardado.";
- if(!p){toast("Buscando la dirección en el mapa...");
-  try{var g=await geocode(d);if(g){p=[g[0],g[1]];msg="Cliente guardado. Ubicación: "+g[2].slice(0,70)}else msg="Cliente guardado, pero no se encontró la dirección. Probá con calle y número."}
-  catch(e){msg="Cliente guardado sin ubicación: no se pudo buscar la dirección (¿hay internet?)."}}
- var c=S.clientes.filter(function(x){return x.id===editId})[0];if(!c){c={id:uid()};S.clientes.push(c)}
- c.nombre=n;c.direccion=d;c.dia=$("#f-dia").value;c.horario=$("#f-h").value.trim();c.telefono=$("#f-t").value.trim();
- if(p){c.lat=p[0];c.lon=p[1]}else{delete c.lat;delete c.lon}
- save();showForm=false;editId=null;render();toast(msg)}
+ var msg="Cliente guardado.";guardando=true;
+ try{
+  if(!p){toast("Buscando la dirección en el mapa...");
+   try{var g=await geocode(d);if(g){p=[g[0],g[1]];msg="Cliente guardado. Ubicación: "+g[2].slice(0,70)}else msg="Cliente guardado, pero no se encontró la dirección. Probá con calle y número."}
+   catch(e){msg="Cliente guardado sin ubicación: no se pudo buscar la dirección (¿hay internet?)."}}
+  var c=S.clientes.filter(function(x){return x.id===editId})[0];if(!c){c={id:uid()};S.clientes.push(c)}
+  c.nombre=n;c.direccion=d;c.dia=$("#f-dia").value;c.horario=$("#f-h").value.trim();c.telefono=$("#f-t").value.trim();
+  if(p){c.lat=p[0];c.lon=p[1]}else{delete c.lat;delete c.lon}
+  save();showForm=false;editId=null;render();toast(msg)
+ }finally{guardando=false}}
 function importar(txt){
  try{var arr=JSON.parse(txt);if(!Array.isArray(arr))throw 0;var k=0,rp=0;
   arr.forEach(function(x){if(!x||!x.nombre)return;
@@ -133,24 +175,25 @@ function importar(txt){
    var lat=parseFloat(x.latitud),lon=parseFloat(x.longitud);
    var c={id:uid(),nombre:nom,direccion:dir,dia:normDia(x.dia)||"lunes",horario:x.horario||"",telefono:x.telefono||""};
    if(isFinite(lat)&&isFinite(lon)){c.lat=lat;c.lon=lon}S.clientes.push(c);k++});
-  save();var t=$("#imp");if(t)t.value="";render();toast("Se importaron "+k+" clientes"+(rp?" ("+rp+" ya estaban)":"")+".")}
+  limpiar();save();var t=$("#imp");if(t)t.value="";render();toast("Se importaron "+k+" clientes"+(rp?" ("+rp+" ya estaban)":"")+".")}
  catch(err){toast("No se pudo leer el contenido. Tiene que ser el archivo .json completo.")}}
 var geoBusy=false;
 async function geoall(){
  if(geoBusy)return;var L=S.clientes.filter(function(c){return!hasC(c)});if(!L.length)return;geoBusy=true;var ok=0;
- for(var i=0;i<L.length;i++){toast("Buscando ubicaciones: "+(i+1)+" de "+L.length+"...");
+ try{for(var i=0;i<L.length;i++){toast("Buscando ubicaciones: "+(i+1)+" de "+L.length+"...");
   try{var g=await geocode(L[i].direccion);if(g){L[i].lat=g[0];L[i].lon=g[1];ok++;save()}}catch(e){}
-  await new Promise(function(r){setTimeout(r,1100)})}
- geoBusy=false;render();toast("Listo: se encontró la ubicación de "+ok+" de "+L.length+" clientes.")}
+  await new Promise(function(r){setTimeout(r,1100)})}}
+ finally{geoBusy=false}
+ render();toast("Listo: se encontró la ubicación de "+ok+" de "+L.length+" clientes.")}
 var MAP=null,MST=null,hoyVista="lista";
-function ctrl(){return"<div class=chips style='margin-top:8px'><button class='chip"+(hoyVista==="lista"?" on":"")+"' data-a=vista data-id=lista>Lista</button><button class='chip"+(hoyVista==="mapa"?" on":"")+"' data-a=vista data-id=mapa>Mapa</button><button class='chip"+(S.modo!=="ruta"?" on":"")+"' style='margin-left:10px' data-a=modo data-id=cerca>Más cercano</button><button class='chip"+(S.modo==="ruta"?" on":"")+"' data-a=modo data-id=ruta>Optimizada</button></div>"}
+function ctrl(){return"<div class=chips style='margin-top:8px'><button class='chip"+(hoyVista==="lista"?" on":"")+"' data-a=vista data-id=lista>📋 Lista</button><button class='chip"+(hoyVista==="mapa"?" on":"")+"' data-a=vista data-id=mapa>📍 Mapa</button></div><div class=chips style='margin-top:6px'><button class='chip"+(S.modo!=="ruta"?" on":"")+"' data-a=modo data-id=cerca>Más cercano primero</button><button class='chip"+(S.modo==="ruta"?" on":"")+"' data-a=modo data-id=ruta>Ruta optimizada</button></div>"}
 function loadLeaflet(cb){
  if(window.L&&window.L.map){cb();return}
  if(!document.getElementById("lfcss")){var l=document.createElement("link");l.id="lfcss";l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";document.head.appendChild(l)}
  var sc=document.getElementById("lfjs");
  if(!sc){sc=document.createElement("script");sc.id="lfjs";sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";document.head.appendChild(sc)}
  sc.addEventListener("load",cb);
- sc.addEventListener("error",function(){var m=$("#mapa");if(m)m.innerHTML="<p class=empty>No se pudo cargar el mapa. Revisá tu conexión a internet.</p>"})}
+ sc.addEventListener("error",function(){var m=$("#mapa");if(m)m.innerHTML="<p class=empty>No se pudo cargar el mapa. Revisá tu conexión a internet y volvé a entrar.</p>"})}
 function popMk(c,cls){
  var e=dia===realDia()?estado(c):null;
  return"<b>"+esc(c.nombre)+"</b><br>"+esc(c.direccion)+(c.horario?"<br>Horario: "+esc(c.horario):"")+(e?"<br>"+esc(e.t):"")+"<div class=row style='margin-top:8px'>"+(cls?"<button data-a=undo data-id="+c.id+">Volver a pendiente</button>":"<button class=ok data-a=ok data-id="+c.id+">Visitado</button><button class=sk data-a=skip data-id="+c.id+">Saltar</button>")+"<a class=btn href='"+mapUrl(c)+"' target=_blank rel=noopener>Cómo llegar</a></div>"}
@@ -161,10 +204,12 @@ function initMapa(){
   var h=hoyState(),all=S.clientes.filter(function(c){return c.dia===dia}),
    pend=optim(all.filter(function(c){return h.v.indexOf(c.id)<0&&h.s.indexOf(c.id)<0})),
    done=all.filter(function(c){return h.v.indexOf(c.id)>-1||h.s.indexOf(c.id)>-1}),pts=[];
-  MAP=Lf.map(el).setView(S.pos||BASE,14);
+  MAP=Lf.map(el,{tap:false,tapTolerance:18}).setView(S.pos||BASE,14);
+  /* Leaflet frena los clics dentro de los globitos: los escuchamos acá para que Visitado/Saltar funcionen */
+  MAP.on("popupopen",function(ev){var n=ev.popup&&ev.popup.getElement();if(n&&!n._h){n._h=1;n.addEventListener("click",act)}});
   Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
   function mk(c,txt,cls){if(!hasC(c))return;
-   Lf.marker([c.lat,c.lon],{icon:Lf.divIcon({className:"",html:"<div class='mk "+cls+"'>"+txt+"</div>",iconSize:[30,30],iconAnchor:[15,15]})}).addTo(MAP).bindPopup(popMk(c,cls));pts.push([c.lat,c.lon])}
+   Lf.marker([c.lat,c.lon],{icon:Lf.divIcon({className:"",html:"<div class='mk "+cls+"'>"+txt+"</div>",iconSize:[32,32],iconAnchor:[16,16]})}).addTo(MAP).bindPopup(popMk(c,cls));pts.push([c.lat,c.lon])}
   pend.forEach(function(c,i){mk(c,String(i+1),"")});
   done.forEach(function(c){var v=h.v.indexOf(c.id)>-1;mk(c,v?"✔":"–",v?"d":"s")});
   if(S.pos){Lf.circleMarker(S.pos,{radius:9,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).addTo(MAP).bindTooltip("Estás acá");pts.push(S.pos)}
@@ -174,13 +219,14 @@ function vHoy(){
  lastSig=hoySig();var h=hoyState(),L=S.clientes.filter(function(c){return c.dia===dia});
  var pend=optim(L.filter(function(c){return h.v.indexOf(c.id)<0&&h.s.indexOf(c.id)<0}));
  var done=L.filter(function(c){return h.v.indexOf(c.id)>-1||h.s.indexOf(c.id)>-1});
- var o="<h1>Ruta de hoy</h1><div class=chips>"+DIAS.slice(1,6).map(function(d){return"<button class='chip"+(d===dia?" on":"")+"' data-a=dia data-id="+d+">"+cap(d.slice(0,3))+"</button>"}).join("")+"</div>"+ctrl();
- o+="<div class=sum><span>"+(L.length?"Quedan "+pend.length+" de "+L.length:"Sin clientes este día")+"</span><button data-a=ubic>"+(S.pos?"Ubicación actualizada":"Usar mi ubicación")+"</button></div>";
+ var o=hd("Ruta de hoy")+"<div class=chips>"+DIAS.slice(1,6).map(function(d){return"<button class='chip"+(d===dia?" on":"")+"' data-a=dia data-id="+d+">"+cap(d.slice(0,3))+"</button>"}).join("")+"</div>"+ctrl();
+ o+="<div class=sum><span>"+(L.length?"Quedan "+pend.length+" de "+L.length:"Sin clientes este día")+"</span><button data-a=ubic>"+(S.pos?"📍 Ubicación lista":"📍 Usar mi ubicación")+"</button></div>";
  if(!L.length)return o+"<p class=empty>Todavía no hay clientes para el "+dia+". Agregalos en la pestaña Clientes.</p>";
- if(hoyVista==="mapa"){var sinU=L.filter(function(c){return!hasC(c)}).length;return o+"<div id=mapa></div><p class=hint>Azul: pendientes · Verde: visitados · Naranja: salteados. Tocá un número para ver el cliente.</p>"+(sinU?"<p class=hint>"+sinU+" cliente"+(sinU>1?"s":"")+" de este día no aparece"+(sinU>1?"n":"")+" en el mapa porque no tiene ubicación.</p>":"")}
- if(!pend.length)o+="<p class=empty>Terminaste todas las visitas de este día.</p>";
+ if(hoyVista==="mapa"){var sinU=L.filter(function(c){return!hasC(c)}).length;return o+"<div id=mapa></div><p class=hint>Azul: pendientes · Verde: visitados · Naranja: salteados. Tocá un número para ver el cliente. Para bajar la pantalla, deslizá con el dedo por fuera del mapa.</p>"+(sinU?"<p class=hint>"+sinU+" cliente"+(sinU>1?"s":"")+" de este día no aparece"+(sinU>1?"n":"")+" en el mapa porque no tiene ubicación.</p>":"")}
+ if(pend.length&&!S.tip)o+="<div class='card tip'><b>💡 Truco</b><p class=hint style='font-size:1rem;color:var(--ink)'>Deslizá la tarjeta de un cliente con el dedo: <b>hacia la derecha ➜ Visitado</b>, <b>hacia la izquierda ⬅ Saltar</b>. También podés usar los botones.</p><button class='p w' data-a=tip style='margin-top:10px'>Entendido</button></div>";
+ if(!pend.length)o+="<p class=empty>Terminaste todas las visitas de este día. 🎉</p>";
  o+="<ol>";
- pend.forEach(function(c,i){o+=stop(c,i+1,"",S.pos&&hasC(c)?dw(S.pos,[c.lat,c.lon]):null)});
+ pend.forEach(function(c,i){o+=stop(c,i+1,"",S.pos&&hasC(c)?dw(S.pos,pt(c)):null)});
  done.forEach(function(c){var v=h.v.indexOf(c.id)>-1;o+=stop(c,v?"✔":"–",v?"d":"s")});
  return o+"</ol>"}
 var SOON=20,lastSig="";
@@ -200,26 +246,28 @@ function estado(c,nm){
  return{t:"Ya cerró",cls:"e-closed"}}
 function badge(c){if(dia!==realDia())return"";var e=estado(c);return e?"<span class='est "+e.cls+"'>"+esc(e.t)+"</span>":""}
 function hoySig(){if(dia!==realDia())return"";return S.clientes.filter(function(c){return c.dia===dia}).map(function(c){var e=estado(c);return e?e.t:""}).join("|")}
-setInterval(function(){if(tab==="hoy"&&hoyVista==="lista"&&hoySig()!==lastSig)render()},60000);
+setInterval(function(){if(tab==="hoy"&&hoyVista==="lista"&&!SW&&hoySig()!==lastSig)render()},60000);
 function stop(c,n,cls,dist){
- var acts=cls?"<button data-a=undo data-id="+c.id+">Volver a pendiente</button>":"<button class=ok data-a=ok data-id="+c.id+">Visitado</button><button class=sk data-a=skip data-id="+c.id+">Saltar</button>";
- return"<li class='stop "+cls+"'><span class=n>"+n+"</span><div class=b><b>"+esc(c.nombre)+"</b><span class=t>"+esc(c.direccion)+"</span>"+(dist!=null?"<span class=t>A unos "+fdist(dist)+" caminando</span>":"")+(c.horario?"<span class=t>Horario: "+esc(c.horario)+"</span>":"")+(cls?"":badge(c))+"<div class=row>"+acts+"<a class=btn href='"+mapUrl(c)+"' target=_blank rel=noopener>Mapa</a>"+(c.telefono?"<a class=btn href='tel:"+esc(c.telefono.replace(/[^\d+]/g,""))+"'>Llamar</a>":"")+"</div></div></li>"}
+ var acts=cls?"<button data-a=undo data-id="+c.id+">Volver a pendiente</button>":"<button class=ok data-a=ok data-id="+c.id+">✔ Visitado</button><button class=sk data-a=skip data-id="+c.id+">Saltar</button>";
+ return"<li class='stop "+cls+"'><span class=n>"+n+"</span><div class=b data-id="+c.id+"><b>"+esc(c.nombre)+"</b><span class=t>"+esc(c.direccion)+"</span>"+(dist!=null?"<span class=t>A unos "+fdist(dist)+" caminando</span>":"")+(c.horario?"<span class=t>Horario: "+esc(c.horario)+"</span>":"")+(cls?"":badge(c))+"<div class=row>"+acts+"<a class=btn href='"+mapUrl(c)+"' target=_blank rel=noopener>🧭 Mapa</a>"+(c.telefono?"<a class=btn href='tel:"+esc(c.telefono.replace(/[^\d+]/g,""))+"'>📞 Llamar</a>":"")+"</div></div></li>"}
 
 function vCli(){
- var o="<h1>Clientes</h1>";
- if(showForm)o+=form();else o+="<button class='p w' data-a=nuevo>Agregar cliente</button>";
+ var o=hd("Clientes ("+S.clientes.length+")");
+ if(showForm)o+=form();else o+="<button class='p w' data-a=nuevo>➕ Agregar cliente</button>";
  var sinU=S.clientes.filter(function(c){return!hasC(c)}).length;
- if(sinU)o+="<div class=card><b>"+sinU+" cliente"+(sinU>1?"s":"")+" sin ubicación</b><p class=hint>Sin ubicación no entran en el orden de la ruta. La app busca las direcciones en el mapa de a una, tarda un segundo por cliente.</p><button class='p w' data-a=geoall>Buscar ubicaciones</button></div>";
+ if(sinU)o+="<div class=card><b>"+sinU+" cliente"+(sinU>1?"s":"")+" sin ubicación</b><p class=hint>Sin ubicación no entran en el orden de la ruta. La app busca las direcciones en el mapa de a una, tarda un segundo por cliente.</p><button class='p w' data-a=geoall style='margin-top:10px'>Buscar ubicaciones</button></div>";
+ o+="<div class=chips style='margin-top:12px'>"+["todos"].concat(DIAS.slice(1,6)).map(function(d){var n=d==="todos"?S.clientes.length:S.clientes.filter(function(c){return c.dia===d}).length;return"<button class='chip"+(d===cdia?" on":"")+"' data-a=cdia data-id="+d+">"+(d==="todos"?"Todos":cap(d.slice(0,3)))+" "+n+"</button>"}).join("")+"</div>";
  o+="<label for=q>Buscar por nombre o dirección</label><input id=q value='"+esc(q)+"'><div id=lista>"+lista()+"</div>";
  o+="<details><summary>Importar y respaldo</summary><label for=impf>Importar clientes desde un archivo .json</label><input id=impf type=file accept='.json,application/json'><p class=hint>También podés pegar el texto del archivo acá. Los clientes que ya existen no se repiten.</p><textarea id=imp rows=4 placeholder='Pegá acá el contenido del archivo'></textarea><div class=row><button class=p data-a=import>Importar clientes</button><button data-a=resp>Copiar respaldo</button></div></details>";
  return o}
 function lista(){
- var t=q.trim().toLowerCase(),L=S.clientes.filter(function(c){return!t||(c.nombre+" "+c.direccion).toLowerCase().indexOf(t)>-1});
+ var t=q.trim().toLowerCase(),L=S.clientes.filter(function(c){return(cdia==="todos"||c.dia===cdia)&&(!t||(c.nombre+" "+c.direccion).toLowerCase().indexOf(t)>-1)});
+ L.sort(function(a,b){return String(a.nombre).localeCompare(String(b.nombre),"es")});
  if(!L.length)return"<p class=empty>"+(S.clientes.length?"Sin resultados.":"Todavía no cargaste clientes.")+"</p>";
- return L.map(function(c){return"<div class=card><b>"+esc(c.nombre)+"</b><span class=t style='display:block;color:var(--mut);font-size:14px'>"+esc(c.direccion)+" · "+cap(c.dia)+(hasC(c)?"":" · sin ubicación")+"</span><div class=row><button data-a=edit data-id="+c.id+">Editar</button><button class=dg data-a=del data-id="+c.id+">A la papelera</button></div></div>"}).join("")}
+ return L.map(function(c){return"<div class=card><b class=cn>"+esc(c.nombre)+"</b><span class=ca>"+esc(c.direccion)+"</span><div><span class=tag>"+cap(c.dia)+"</span>"+(c.horario?"<span class=tag>🕒 "+esc(c.horario)+"</span>":"")+(hasC(c)?"":"<span class='tag warn'>📍 sin ubicación</span>")+"</div><div class=row><button data-a=edit data-id="+c.id+">✏️ Editar</button>"+(c.telefono?"<a class=btn href='tel:"+esc(c.telefono.replace(/[^\d+]/g,""))+"'>📞 Llamar</a>":"")+"<button class=dg data-a=del data-id="+c.id+">🗑️ Papelera</button></div></div>"}).join("")}
 function form(){
  var c=S.clientes.filter(function(x){return x.id===editId})[0]||{};
- return"<div class=card><b>"+(editId?"Editar cliente":"Nuevo cliente")+"</b><label for=f-n>Nombre del local o dueño</label><input id=f-n value='"+esc(c.nombre)+"'><label for=f-d>Dirección y altura</label><input id=f-d value='"+esc(c.direccion)+"'><label for=f-dia>Día de visita</label><select id=f-dia>"+DIAS.slice(1,6).map(function(d){return"<option value="+d+(d===(c.dia||dia)?" selected":"")+">"+cap(d)+"</option>"}).join("")+"</select><div class=two><div><label for=f-h>Horario</label><input id=f-h value='"+esc(c.horario)+"'></div><div><label for=f-t>Teléfono</label><input id=f-t type=tel value='"+esc(c.telefono)+"'></div></div><label for=f-l>Ubicación (opcional)</label><input id=f-l placeholder='-34.0971, -59.0282' value='"+(hasC(c)?c.lat+", "+c.lon:"")+"'><p class=hint>Dejalo vacío y la app busca la dirección sola al guardar. También podés tocar el botón parado frente al local.</p><div class=row><button data-a=loc>Usar mi ubicación actual</button></div><div class=row><button class=p data-a=guardar>Guardar cliente</button><button data-a=cancelar>Cancelar</button></div></div>"}
+ return"<div class=card><b class=cn>"+(editId?"Editar cliente":"Nuevo cliente")+"</b><label for=f-n>Nombre del local o dueño</label><input id=f-n value='"+esc(c.nombre)+"'><label for=f-d>Dirección y altura</label><input id=f-d value='"+esc(c.direccion)+"'><label for=f-dia>Día de visita</label><select id=f-dia>"+DIAS.slice(1,6).map(function(d){return"<option value="+d+(d===(c.dia||dia)?" selected":"")+">"+cap(d)+"</option>"}).join("")+"</select><div class=two><div><label for=f-h>Horario</label><input id=f-h value='"+esc(c.horario)+"'></div><div><label for=f-t>Teléfono</label><input id=f-t type=tel value='"+esc(c.telefono)+"'></div></div><label for=f-l>Ubicación (opcional)</label><input id=f-l placeholder='-34.0971, -59.0282' value='"+(hasC(c)?c.lat+", "+c.lon:"")+"'><p class=hint>Dejalo vacío y la app busca la dirección sola al guardar. También podés tocar el botón parado frente al local.</p><div class=row><button data-a=loc>📍 Usar mi ubicación actual</button></div><div class=row><button class=p data-a=guardar>Guardar cliente</button><button data-a=cancelar>Cancelar</button></div></div>"}
 
 function D(){if(!S.draft)S.draft={items:[],d:"",m:String(S.comPct||5),cli:""};return S.draft}
 function money(n){return Math.round(n*100)/100}
@@ -235,7 +283,7 @@ function pedBus(){
  P.productos.forEach(function(p){if(S.listaSel!=null&&p[3]!==S.listaSel)return;for(var i=0;i<toks.length;i++)if(p[4].indexOf(toks[i])<0)return;var k=p[0]+"|"+p[1].toLowerCase();if(!map[k]){map[k]={cod:p[0],nom:p[1],pr:[]};ord.push(map[k])}map[k].pr.push([p[3],p[2]])});
  if(!ord.length)return"<p class=hint>No se encontraron productos.</p>";
  if(toks.length===1&&/^\d+$/.test(toks[0]))ord.sort(function(a,b){return(b.cod===toks[0])-(a.cod===toks[0])});
- return ord.slice(0,8).map(function(x){return"<div class=card><b>"+esc(x.nom)+"</b><span class=hint style='display:block'>Código "+esc(x.cod)+"</span><div class=row>"+x.pr.map(function(r){return"<button data-a=addp data-cod='"+esc(x.cod)+"' data-li="+r[0]+">"+esc(P.listas[r[0]].nombre+" ("+P.listas[r[0]].iva+") "+fm(r[1]))+"</button>"}).join("")+"</div></div>"}).join("")}
+ return ord.slice(0,8).map(function(x){return"<div class=card><b class=cn>"+esc(x.nom)+"</b><span class=hint style='display:block'>Código "+esc(x.cod)+"</span><div class=row>"+x.pr.map(function(r){return"<button data-a=addp data-cod='"+esc(x.cod)+"' data-li="+r[0]+">"+esc(P.listas[r[0]].nombre+" ("+P.listas[r[0]].iva+") "+fm(r[1]))+"</button>"}).join("")+"</div></div>"}).join("")}
 function telNorm(r){var d=String(r||"").replace(/\D/g,"");if(!d)return"";d=d.replace(/^00/,"");
  if(d.indexOf("549")===0)return d;if(d.indexOf("54")===0)return"549"+d.slice(2);
  d=d.replace(/^0/,"");
@@ -247,10 +295,10 @@ function waUrl(t){var n=telNorm(S.jefaTel);return"https://wa.me/"+n+"?text="+enc
 function jprev(){var n=telNorm(S.jefaTel);return n?"Se envía a +"+n+". Si no es tu jefa, revisá el número.":"Sin número, WhatsApp te va a pedir elegir a quién mandarlo."}
 function jefaCard(){return"<label for=jtel>WhatsApp de tu jefa</label><input id=jtel inputmode=tel placeholder='Ej: 3487123456' value='"+esc(S.jefaTel||"")+"'><p class=hint id=jprev>"+jprev()+"</p><p class=hint>Escribilo con el código de área, sin 0 y sin 15.</p>"}
 function vPed(){
- if(S.ultimo)return"<h1>Pedido</h1><div class=card><b>Venta guardada</b><p class=hint>Mensaje para tu jefa:</p><textarea id=msg rows=9 readonly>"+esc(S.ultimo)+"</textarea><a id=wabtn class='btn p' style='display:block;margin-top:10px' href='"+waUrl(S.ultimo)+"' target=_blank rel=noopener>Enviar pedido por WhatsApp</a><div class=row><button data-a=copmsg>Copiar mensaje</button></div>"+(telNorm(S.jefaTel)?"":jefaCard())+"</div><button class=w data-a=nuevo_ped>Nuevo pedido</button>";
- var d=D(),o="<h1>Pedido</h1>"+listaChips()+"<label for=pbq>Agregar producto (código o nombre)</label><input id=pbq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip' value='"+esc(window.pbq||"")+"'><div id=pbus>"+pedBus()+"</div>";
- o+=d.items.length?d.items.map(function(l,i){return"<div class=card>"+(l.cod?"<b>"+esc(l.nom)+"</b><span class=hint style='display:block'>Código "+esc(l.cod)+" · "+esc(l.lista)+"</span>":"<label>Nombre del producto</label><input data-f=nom data-i="+i+" value='"+esc(l.nom)+"'>")+"<div class=two><div><label>Cantidad</label><input inputmode=decimal data-f=cant data-i="+i+" value='"+esc(l.cant)+"'></div><div><label>Precio $</label><input inputmode=decimal data-f=precio data-i="+i+" value='"+esc(l.precio)+"'></div></div><div class=row><button class=dg data-a=delp data-i="+i+">Quitar</button></div></div>"}).join(""):"<p class=empty>Todavía no agregaste productos.</p>";
- o+="<div class=row><button data-a=manual>Agregar producto manual</button></div>";
+ if(S.ultimo)return hd("Pedido")+"<div class=card><b class=cn>Venta guardada ✔</b><p class=hint>Mensaje para tu jefa:</p><textarea id=msg rows=9 readonly>"+esc(S.ultimo)+"</textarea><a id=wabtn class='btn p' style='display:flex;margin-top:10px' href='"+waUrl(S.ultimo)+"' target=_blank rel=noopener>Enviar pedido por WhatsApp</a><div class=row><button data-a=copmsg>Copiar mensaje</button></div>"+(telNorm(S.jefaTel)?"":jefaCard())+"</div><button class=w data-a=nuevo_ped>Nuevo pedido</button>";
+ var d=D(),o=hd("Pedido")+listaChips()+"<label for=pbq>Agregar producto (código o nombre)</label><input id=pbq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip' value='"+esc(window.pbq||"")+"'><div id=pbus>"+pedBus()+"</div>";
+ o+=d.items.length?d.items.map(function(l,i){return"<div class=card>"+(l.cod?"<b class=cn>"+esc(l.nom)+"</b><span class=hint style='display:block'>Código "+esc(l.cod)+" · "+esc(l.lista)+"</span>":"<label>Nombre del producto</label><input data-f=nom data-i="+i+" value='"+esc(l.nom)+"'>")+"<div class=two><div><label>Cantidad</label><input inputmode=decimal data-f=cant data-i="+i+" value='"+esc(l.cant)+"'></div><div><label>Precio $</label><input inputmode=decimal data-f=precio data-i="+i+" value='"+esc(l.precio)+"'></div></div><div class=row><button class=dg data-a=delp data-i="+i+">Quitar</button></div></div>"}).join(""):"<p class=empty>Todavía no agregaste productos.</p>";
+ o+="<div class=row><button data-a=manual>➕ Agregar producto manual</button></div>";
  o+="<div class=card><div class=two><div><label>Descuento %</label><input inputmode=decimal data-f=d value='"+esc(d.d)+"'></div><div><label>Comisión %</label><input inputmode=decimal data-f=m value='"+esc(d.m)+"'></div></div><div id=pout></div></div>";
  o+="<label for=pcli>¿Para quién es este pedido?</label><input id=pcli list=pcl autocomplete=off placeholder='Ej: susana dorrego 471' value='"+esc(d.cli)+"'><datalist id=pcl>"+S.clientes.map(function(c){return"<option value='"+esc(c.nombre+" — "+c.direccion)+"'>"}).join("")+"</datalist><p class=hint>Si elegís un cliente de tu lista, el mensaje lleva su dirección y horario solos.</p>";
  o+="<details"+(telNorm(S.jefaTel)?"":" open")+"><summary>Número de tu jefa (para WhatsApp)</summary>"+jefaCard()+"</details>";
@@ -260,15 +308,24 @@ function mkey(f){var d=new Date(f);return d.getFullYear()*12+d.getMonth()}
 function vVen(){
  var L=S.ventas.filter(function(v){return mkey(v.fecha)===VM}),tot=0,com=0;L.forEach(function(v){tot+=v.total;com+=v.comision});
  var lab=new Date(Math.floor(VM/12),VM%12,1).toLocaleDateString("es-AR",{month:"long",year:"numeric"});
- var o="<h1>Ventas</h1><div class=sum><button data-a=mprev>◀</button><b style='color:var(--ink);text-transform:capitalize'>"+lab+"</b><button data-a=mnext>▶</button></div><div class=card><div class=res><span>Ventas realizadas</span><span>"+L.length+"</span></div><div class=res><span>Total vendido</span><span>"+fm(money(tot))+"</span></div><div class='res big'><span>Tu comisión</span><span>"+fm(money(com))+"</span></div></div>";
+ var o=hd("Ventas")+"<div class=sum><button data-a=mprev>◀</button><b style='color:var(--ink);text-transform:capitalize'>"+lab+"</b><button data-a=mnext>▶</button></div><div class=card><div class=res><span>Ventas realizadas</span><span>"+L.length+"</span></div><div class=res><span>Total vendido</span><span>"+fm(money(tot))+"</span></div><div class='res big'><span>Tu comisión</span><span>"+fm(money(com))+"</span></div></div>";
  if(!L.length)return o+"<p class=empty>Todavía no hay ventas este mes.</p>";
- return o+L.slice().reverse().map(function(v){return"<div class=card><b>"+esc(v.cliente)+"</b><span class=hint style='display:block'>"+new Date(v.fecha).toLocaleDateString("es-AR")+" · "+fm(v.total)+" · comisión "+fm(v.comision)+"</span><div class=row><button data-a=vermsg data-id="+v.id+">"+(vsel===v.id?"Ocultar mensaje":"Ver mensaje")+"</button><button class=dg data-a=delv data-id="+v.id+">Borrar</button></div>"+(vsel===v.id?"<textarea rows=7 readonly>"+esc(v.texto)+"</textarea><div class=row><a class='btn p' href='"+waUrl(v.texto)+"' target=_blank rel=noopener>Enviar por WhatsApp</a><button data-a=copv data-id="+v.id+">Copiar</button></div>":"")+"</div>"}).join("")}
+ return o+L.slice().reverse().map(function(v){return"<div class=card><b class=cn>"+esc(v.cliente)+"</b><span class=hint style='display:block'>"+new Date(v.fecha).toLocaleDateString("es-AR")+" · "+fm(v.total)+" · comisión "+fm(v.comision)+"</span><div class=row><button data-a=vermsg data-id="+v.id+">"+(vsel===v.id?"Ocultar mensaje":"Ver mensaje")+"</button><button class=dg data-a=delv data-id="+v.id+">Borrar</button></div>"+(vsel===v.id?"<textarea rows=7 readonly>"+esc(v.texto)+"</textarea><div class=row><a class='btn p' href='"+waUrl(v.texto)+"' target=_blank rel=noopener>Enviar por WhatsApp</a><button data-a=copv data-id="+v.id+">Copiar</button></div>":"")+"</div>"}).join("")}
 
 function vPap(){
- var o="<h1>Papelera</h1>";
+ var o=hd("Papelera")+"<button class=w data-tab=aju>‹ Volver a Ajustes</button>";
  if(!S.papelera.length)return o+"<p class=empty>La papelera está vacía.</p>";
- o+=S.papelera.map(function(c){return"<div class=card><b>"+esc(c.nombre)+"</b><span style='display:block;color:var(--mut);font-size:14px'>"+esc(c.direccion)+"</span><div class=row><button class=p data-a=rest data-id="+c.id+">Restaurar</button><button class=dg data-a=fin data-id="+c.id+">Borrar para siempre</button></div></div>"}).join("");
+ o+=S.papelera.map(function(c){return"<div class=card><b class=cn>"+esc(c.nombre)+"</b><span class=ca>"+esc(c.direccion)+"</span><div class=row><button class=p data-a=rest data-id="+c.id+">Restaurar</button><button class=dg data-a=fin data-id="+c.id+">Borrar para siempre</button></div></div>"}).join("");
  return o+"<button class='dg w' data-a=vaciar style='margin-top:10px'>Vaciar papelera</button>"}
+function opts(k,list){return"<div class='chips wrap'>"+list.map(function(x){return"<button class='chip"+((S[k]||list[0][0])===x[0]?" on":"")+"' data-a=set data-k="+k+" data-id="+x[0]+">"+x[1]+"</button>"}).join("")+"</div>"}
+function vAju(){
+ return hd("Ajustes")+"<button class=w data-tab=hoy>‹ Volver a la ruta</button>"+
+ "<h2>🎨 Tema de colores</h2>"+opts("tema",[["auto","Automático"],["claro","☀️ Claro"],["dark","🌙 Oscuro"],["sol","🔆 Día de sol"]])+
+ "<p class=hint>«Día de sol» usa fondo blanco y letras negras bien marcadas, para ver mejor con mucha luz.</p>"+
+ "<h2>🖌️ Color de los botones</h2>"+opts("acento",[["azul","<span class=dot style='background:#0a5c7a'></span>Azul"],["verde","<span class=dot style='background:#1b7a43'></span>Verde"],["naranja","<span class=dot style='background:#b45309'></span>Naranja"],["violeta","<span class=dot style='background:#6a3fb5'></span>Violeta"]])+
+ "<h2>🔠 Tamaño de letra</h2>"+opts("tam",[["n","Normal"],["g","Grande"],["m","Muy grande"]])+
+ "<h2>🗑️ Papelera</h2><button class=w data-tab=pap>Ver clientes eliminados ("+S.papelera.length+")</button>"+
+ "<h2>🛠️ Si algo se traba</h2><button class=w data-a=reparar>Reparar datos de la app</button><p class=hint>Arregla datos viejos o incompletos. No borra tus clientes ni tus ventas.</p>"}
 
 var P=null;
 function norm(s){return String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
@@ -282,11 +339,11 @@ function loadPrecios(){
 function listaChips(){if(!P)return"";var sel=S.listaSel==null?"all":String(S.listaSel);return"<div class=chips style='margin-bottom:8px'><button class='chip"+(sel==="all"?" on":"")+"' data-a=lista data-id=all>Todas</button>"+P.listas.map(function(l,i){return"<button class='chip"+(sel===String(i)?" on":"")+"' data-a=lista data-id="+i+">"+esc(l.nombre)+"</button>"}).join("")+"</div>"}
 function etq(i){var l=P.listas[i];return l.nombre+" · "+[l.lista,l.iva].filter(Boolean).join(", ")}
 function vPre(){
- return"<h1>Precios</h1>"+listaChips()+"<label for=pq>Código o nombre del producto</label><input id=pq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip 15x20' value='"+esc(window.pq||"")+"'><div id=pres>"+preRes()+"</div>"}
+ return hd("Precios")+listaChips()+"<label for=pq>Código o nombre del producto</label><input id=pq inputmode=search autocomplete=off placeholder='Ej: 1957 o bolsa polip 15x20' value='"+esc(window.pq||"")+"'><div id=pres>"+preRes()+"</div>"}
 function preRes(){
  if(!P)return"<p class=empty>Cargando precios... Si no aparecen, revisá que el archivo precios.json esté subido a GitHub.</p>";
  var t=norm(window.pq||"").trim();
- if(!t)return"<p class=hint>Listas cargadas:</p>"+P.listas.map(function(l,i){var n=P.productos.filter(function(p){return p[3]===i}).length;return"<div class=card><b>"+esc(l.nombre)+"</b><span style='display:block;color:var(--mut);font-size:14px'>"+esc([l.lista,l.iva,l.fecha].filter(Boolean).join(" · "))+" · "+n+" productos</span></div>"}).join("");
+ if(!t)return"<p class=hint>Listas cargadas:</p>"+P.listas.map(function(l,i){var n=P.productos.filter(function(p){return p[3]===i}).length;return"<div class=card><b class=cn>"+esc(l.nombre)+"</b><span class=ca>"+esc([l.lista,l.iva,l.fecha].filter(Boolean).join(" · "))+" · "+n+" productos</span></div>"}).join("");
  var toks=t.split(/\s+/),map={},ord=[];
  P.productos.forEach(function(p){
   if(S.listaSel!=null&&p[3]!==S.listaSel)return;
@@ -298,24 +355,33 @@ function preRes(){
  if(toks.length===1&&/^\d+$/.test(toks[0]))ord.sort(function(a,b){return(b.cod===toks[0])-(a.cod===toks[0])});
  var o="<p class=hint>"+ord.length+" producto"+(ord.length>1?"s":"")+(ord.length>40?" (se muestran los primeros 40, refiná la búsqueda)":"")+"</p>";
  ord.slice(0,40).forEach(function(x){
-  o+="<div class=card><b>"+esc(x.nom)+"</b><span style='display:block;color:var(--mut);font-size:14px'>Código "+esc(x.cod)+"</span>"+x.pr.map(function(r){return"<div class=pr><span>"+esc(etq(r[0]))+"</span><b>"+fm(r[1])+"</b></div>"}).join("")+"</div>"});
+  o+="<div class=card><b class=cn>"+esc(x.nom)+"</b><span class=ca>Código "+esc(x.cod)+"</span>"+x.pr.map(function(r){return"<div class=pr><span>"+esc(etq(r[0]))+"</span><b>"+fm(r[1])+"</b></div>"}).join("")+"</div>"});
  return o}
 function render(){
  if(MAP){try{MST={c:MAP.getCenter(),z:MAP.getZoom()};MAP.remove()}catch(e){}MAP=null}
- $("#view").innerHTML={hoy:vHoy,cli:vCli,pre:vPre,ped:vPed,ven:vVen,pap:vPap}[tab]();
- document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)});
- if(tab==="ped")pedOut();
- if(tab==="hoy"&&hoyVista==="mapa")initMapa()}
+ try{
+  $("#view").innerHTML={hoy:vHoy,cli:vCli,pre:vPre,ped:vPed,ven:vVen,pap:vPap,aju:vAju}[tab]();
+  if(tab==="ped")pedOut();
+  if(tab==="hoy"&&hoyVista==="mapa")initMapa()
+ }catch(err){
+  $("#view").innerHTML="<div class=card><b class=cn>Esta pantalla tuvo un problema</b><p class=hint>"+esc(err&&err.message)+"</p><button class='p w' data-a=reparar style='margin-top:10px'>Reparar datos y reintentar</button></div>"}
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)})}
 function take(id){var i=S.clientes.findIndex(function(c){return c.id===id});return i<0?null:S.clientes.splice(i,1)[0]}
 function mark(id,k){var h=hoyState();["v","s"].forEach(function(x){var i=h[x].indexOf(id);if(i>-1)h[x].splice(i,1)});if(k)h[k].push(id);if(k==="v"){var cv=S.clientes.filter(function(x){return x.id===id})[0];if(cv&&hasC(cv)){S.pos=[cv.lat,cv.lon];MST=null}}save();render()}
 
-document.addEventListener("click",function(e){
+function act(e){
+ if(e._d)return;e._d=1;
  var t=e.target.closest("[data-tab]");if(t){tab=t.dataset.tab;render();window.scrollTo(0,0);return}
  var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
+ try{
  if(a==="dia"){dia=id;MST=null;render()}
  else if(a==="vista"){hoyVista=id;MST=null;render()}
  else if(a==="modo"){S.modo=id;save();render()}
  else if(a==="lista"){S.listaSel=id==="all"?null:+id;save();render()}
+ else if(a==="tip"){S.tip=1;save();render()}
+ else if(a==="set"){S[b.dataset.k]=id;save();aplicar();render()}
+ else if(a==="reparar"){limpiar();save();render();toast("Datos reparados.")}
+ else if(a==="cdia"){cdia=id;render()}
  else if(a==="ubic")gps(function(p){S.pos=p;MST=null;save();render();toast("Ruta recalculada desde tu ubicación.")})
  else if(a==="ok")mark(id,"v")
  else if(a==="skip")mark(id,"s")
@@ -354,7 +420,24 @@ document.addEventListener("click",function(e){
  else if(a==="resp"){var txt=JSON.stringify(S.clientes);
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast("Respaldo copiado. Pegalo en Notas para guardarlo.")},function(){$("#imp").value=txt;toast("Copialo desde el cuadro de texto.")});
   else{$("#imp").value=txt;toast("Copialo desde el cuadro de texto.")}}
-});
+ }catch(err){toast("Algo falló: "+(err&&err.message)+". Probá «Reparar datos» en Ajustes.")}
+}
+document.addEventListener("click",act);
+/* Deslizar tarjeta: derecha = visitado, izquierda = saltar */
+var SW=null;
+function swReset(){if(SW&&SW.b){SW.b.style.transform="";SW.b.style.transition="";SW.b.removeAttribute("data-g")}SW=null}
+document.addEventListener("pointerdown",function(e){
+ var b=e.target.closest(".stop:not(.d):not(.s) .b");if(!b||e.target.closest("button,a,input"))return;
+ SW={b:b,x:e.clientX,y:e.clientY,dx:0,on:false,id:b.dataset.id}});
+document.addEventListener("pointermove",function(e){
+ if(!SW)return;var dx=e.clientX-SW.x,dy=e.clientY-SW.y;
+ if(!SW.on){if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.5)SW.on=true;else if(Math.abs(dy)>14){SW=null;return}else return}
+ SW.dx=dx;SW.b.style.transform="translateX("+Math.max(-160,Math.min(160,dx))+"px)";
+ SW.b.setAttribute("data-g",dx>90?"✔ Soltá: visitado":dx<-90?"Soltá: saltar":dx>0?"Visitado ➜":"⬅ Saltar")});
+document.addEventListener("pointerup",function(){
+ if(!SW)return;var s=SW;
+ if(s.on&&s.dx>90){SW=null;mark(s.id,"v")}else if(s.on&&s.dx<-90){SW=null;mark(s.id,"s")}else swReset()});
+document.addEventListener("pointercancel",swReset);
 document.addEventListener("input",function(e){
  var t=e.target;
  if(t.id==="q"){q=t.value;$("#lista").innerHTML=lista()}
@@ -365,6 +448,8 @@ document.addEventListener("input",function(e){
  else if(t.dataset.f){var f=t.dataset.f,dd=D();if(t.dataset.i!==undefined)dd.items[+t.dataset.i][f]=t.value;else dd[f]=t.value;save();pedOut()}
 });
 document.addEventListener("change",function(e){var t=e.target;if(t.id==="impf"&&t.files&&t.files[0]){var r=new FileReader();r.onload=function(){importar(String(r.result))};r.readAsText(t.files[0]);t.value=""}});
+window.addEventListener("error",function(e){toast("Algo falló: "+(e.message||"error")+". Probá «Reparar datos» en Ajustes.")});
+window.addEventListener("unhandledrejection",function(){toast("Algo falló al conectarse. Revisá tu internet.")});
 loadPrecios();
 render();
 </script>
